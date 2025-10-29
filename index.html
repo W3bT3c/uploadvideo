@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Galería de Videos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="user-info">
+            <span>Bienvenido, <strong id="currentUser">Usuario</strong></span>
+            <button onclick="logout()" class="logout-btn">Cerrar Sesión</button>
+        </div>
+        <h1>Mi Galería de Videos</h1>
+        <p>Sube videos desde tu PC o pega enlaces</p>
+    </header>
+
+    <main>
+        <section class="add-video">
+            <h2>Subir Video desde tu PC</h2>
+            <div class="upload-area" id="dropArea">
+                <p>Arrastra un video aquí o haz clic</p>
+                <input type="file" id="videoInput" accept="video/*" hidden>
+            </div>
+        </section>
+
+        <section class="add-video">
+            <h2>O Agregar por URL (YouTube)</h2>
+            <div class="form-group">
+                <input type="text" id="videoTitle" placeholder="Título">
+                <input type="url" id="videoUrl" placeholder="URL de YouTube">
+                <button onclick="addVideoFromUrl()">Agregar</button>
+            </div>
+        </section>
+
+        <section class="gallery">
+            <h2>Mis Videos</h2>
+            <div id="videosContainer" class="videos-grid"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        if (!localStorage.getItem('loggedIn')) {
+            window.location.href = 'login.html';
+        } else {
+            document.getElementById('currentUser').textContent = localStorage.getItem('currentUser');
+        }
+
+        function logout() {
+            localStorage.clear();
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>
